@@ -40,3 +40,4 @@ async function arrivals(){if(!state.started||!state.opened.length)return;const f
 const music=new Audio('music.wav');music.loop=true;music.volume=.18;let musicOn=true;function startMusic(){if(musicOn)music.play().catch(()=>{$('musicToggle').textContent='♫ Включить музыку'})} $('musicToggle').onclick=()=>{musicOn=!musicOn;if(musicOn)startMusic();else music.pause();$('musicToggle').textContent=musicOn?'♫ Музыка: вкл.':'♫ Музыка: выкл.'};$('video').addEventListener('play',()=>music.pause());$('video').addEventListener('pause',()=>{if($('player').hidden)startMusic()});$('close').addEventListener('click',startMusic);
 render();arrivals();document.addEventListener('pointerdown',()=>{if(state.started&&$('player').hidden&&musicOn&&music.paused)startMusic()},{once:true});
 </script></body></html>
+// аппапа
