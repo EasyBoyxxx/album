@@ -21,7 +21,7 @@ function openKiss(k,i){$('number').textContent='ТВОЙ ПОЦЕЛУЙ';$('name
 let birthTimer;let birthBusy=false;
 function birth(index,preview=false){return new Promise(resolve=>{
  if(birthBusy||!kisses.length){resolve();return;}const b=document.querySelector('.star[data-index="'+index+'"]');if(!b){resolve();return;}
- const msg=$('birthMessage');msg.textContent=preview?'Так рождается новая звезда нашей вселенной.':'Сегодня в моей вселенной стало чуточку больше тебя.';
+ const msg=$('birthMessage');msg.textContent=preview?'Так рождается новая звезда нашей вселенной.':' ';
  clearTimeout(birthTimer);msg.hidden=true;
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){msg.hidden=false;birthTimer=setTimeout(()=>msg.hidden=true,4500);resolve();return;}
  birthBusy=true;b.classList.add('born');sky.classList.add('birth-night');
